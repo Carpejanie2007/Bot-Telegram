@@ -7,11 +7,9 @@ from google import genai
 # override=True: se a variável já existir no sistema, o .env manda.
 load_dotenv(override=True)
  
-
 TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
 GEMINI_KEY = os.getenv("GEMINI_API_KEY")
  
-
 client = genai.Client(api_key=GEMINI_KEY)
  
 # Guarda o ID da última mensagem já processada. Serve para o Telegram
@@ -27,11 +25,9 @@ BASE_URL = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}"
 # ATENÇÃO: não imprima a BASE_URL! Ela contém o token, e quem ver
 # o terminal (ou um print dele) consegue controlar seu bot.
  
- 
-# ---------------------------------------------------------------
+
+
 # FUNÇÕES
-# ---------------------------------------------------------------
- 
 def responder_telegram(chat_id, texto):
     """Envia uma mensagem de texto para uma conversa do Telegram."""
     url = f"{BASE_URL}/sendMessage"
@@ -48,10 +44,8 @@ def responder_telegram(chat_id, texto):
     if res.status_code != 200:
         print("Erro do Telegram:", res.text)
  
- 
 def perguntar_gemini(texto, tentativas=3):
     """Envia o texto ao Gemini e devolve a resposta.
- 
     Se der erro (ex: 503, servidor sobrecarregado), espera um pouco
     e tenta de novo. Isso se chama retry.
     """
@@ -74,12 +68,8 @@ def perguntar_gemini(texto, tentativas=3):
     return "Estou sobrecarregado agora, tenta de novo em instantes! 🙏"
  
  
-# ---------------------------------------------------------------
 # LOOP PRINCIPAL
-# ---------------------------------------------------------------
- 
 print("Bot rodando... (Ctrl+C para parar)")
- 
 while True:  # repete para sempre: é isso que mantém o bot vivo
     # timeout=20 no Telegram = long polling: o servidor segura a
     # conexão até 20s esperando mensagem nova, em vez de responder
